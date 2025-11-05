@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ライブ持ち物チェックリスト</title>
+<style>
+:root {
+    font-size: 10.5pt !important;
+}
+
+/* コンテナ全体 */
+.packing-list-container {
+    font-family: 'Montserrat', 'Roboto', sans-serif;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 25px 20px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #fafaff, #f3f3ff);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(6px);
+    transition: box-shadow 0.3s ease;
+}
+
+.packing-list-container:hover {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* 各セクション */
+.list-section {
+    margin-bottom: 30px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.list-section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* 見出し */
+.section-title {
+    font-size: 13pt !important;
+    font-weight: 700;
+    color: #4b0082;
+    border-left: 5px solid #9b8df2;
+    padding-left: 10px;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+/* 各リストアイテム */
+.list-item {
+    display: flex;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px dashed #eee;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.15s ease;
+    border-radius: 8px;
+}
+
+.list-item:hover {
+    background-color: #f9f9ff;
+    transform: translateX(3px);
+}
+
+/* 丸型チェックボックス */
+.list-item input[type="checkbox"] {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #9b8df2;
+    border-radius: 50%;
+    margin-right: 14px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* チェック時アニメーション */
+.list-item input[type="checkbox"]:checked {
+    background: radial-gradient(circle at center, #9b8df2 0%, #6d4ee8 100%);
+    border-color: #6d4ee8;
+    transform: scale(1.15);
+    animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.8); opacity: 0.7; }
+    60% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* チェックマークの出現 */
+.list-item input[type="checkbox"]:checked::after {
+    content: '✔';
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -52%) scale(0);
+    opacity: 0;
+    animation: checkmarkFade 0.3s ease forwards;
+}
+
+@keyframes checkmarkFade {
+    0% { transform: translate(-50%, -52%) scale(0.5); opacity: 0; }
+    80% { transform: translate(-50%, -52%) scale(1.2); opacity: 1; }
+    100% { transform: translate(-50%, -52%) scale(1); opacity: 1; }
+}
+
+/* ラベル部分 */
+.item-label {
+    font-size: 1em !important;
+    color: #333;
+    flex-grow: 1;
+    transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+/* チェック済み項目の変化 */
+.list-item input[type="checkbox"]:checked + .item-label {
+    color: #aaaaaa;
+    text-decoration: line-through;
+}
+
+/* 備考 */
+.note {
+    font-size: 0.85em !important;
+    color: #e91e63;
+    margin-left: 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="packing-list-container">
+    
+    <div class="list-section">
+        <div class="section-title">🎤 ライブ参戦必須アイテム</div>
+        <label class="list-item"><input type="checkbox"><span class="item-label">電子チケット（スマホ）</span><span class="note">⚠️ バッテリー残量注意！</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">モバイルバッテリー</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">本人確認書類 (保険証/マイナンバーカード等)</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">ペンライト</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">トレカ</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">ニンニンドール</span></label>
+    </div>
+
+    <div class="list-section">
+        <div class="section-title">🏨 宿泊・移動</div>
+        <label class="list-item"><input type="checkbox"><span class="item-label">財布・現金 / クレカ</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">交通系ICカード (Suica/Pasmo)</span><span class="note">⚠️ 2,000円程度チャージ</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">充電器</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">イヤホン</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">メガネ / コンタクト用品</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">着替え（日数分）</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">タオル・洗面用具・メイク用品</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">ヘアケア用品 / クシ</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">常備薬（酔い止め・鎮痛剤など）</span></label>
+    </div>
+
+    <div class="list-section">
+        <div class="section-title">💡 あると便利なもの</div>
+        <label class="list-item"><input type="checkbox"><span class="item-label">折り畳み傘</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">エコバッグ / 大きめの袋</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">ウェットティッシュ</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">アクセサリー</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">ヘアアイロン / コテ</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">マスク</span></label>
+        <label class="list-item"><input type="checkbox"><span class="item-label">カイロ</span></label>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const checkboxes = document.querySelectorAll('.list-item input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+        const id = checkbox.parentElement.querySelector('.item-label').textContent.trim();
+        const checkedState = localStorage.getItem('packingList_' + id);
+        if (checkedState === 'true') checkbox.checked = true;
+        checkbox.addEventListener('change', e => {
+            localStorage.setItem('packingList_' + id, e.target.checked);
+        });
+    });
+});
+</script>
+
+</body>
+</html>
